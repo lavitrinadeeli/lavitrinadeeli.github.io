@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Vitrina de Eli</title>
+<meta name="claude:search" content="Tienda virtual tipo catálogo con productos útiles para la casa, la cocina, mascotas, belleza, niños y el carro. Cada producto muestra fotos, precio y para qué sirve, con un botón para pedirlo por WhatsApp y pagar contra entrega en Colombia. Diseño de vitrina con toldo de rayas y etiquetas de precio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tienda de barrio amable y clara, para gente que llega desde Facebook en el celular.
+   IDEA: una vitrina de local con toldo de rayas y etiquetas de precio colgando.
+   PICTURE: el toldo festoneado y una vitrina con productos reales en repisas.
+   COLOUR and TYPE: morado eléctrico #5b1bd6, fucsia #ff2e93, amarillo repisa #ffc83d; Lilita One para el letrero, Figtree para leer.
+   LAYOUT: letrero y vitrina arriba, filtros, cuadrícula de productos, cómo comprar, preguntas, pie. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120b22);--soft:light-dark(#f3edff,#1c1233);--card:light-dark(#ffffff,#1d1435);
+--ink:light-dark(#15201f,#eaf3f1);--mute:light-dark(#4f5f5d,#a9bcb8);--line:light-dark(#e3d8ff,#33304a);
+--teal:#5b1bd6;--teal2:light-dark(#5b1bd6,#b9a0ff);--tag:#ff2e93;--tagInk:#ffffff;--stripe:#ff2e93;--shelf:#ffc83d;--wa:#168a45;--waH:#11733a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,.brand{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+
+/* barra */
+.bar{background:var(--tag);color:var(--tagInk);text-align:center;font:800 15px/1.3 Figtree,sans-serif;padding:8px 12px}
+.ce{align-self:start;background:var(--soft);color:var(--teal2);font:700 13px/1 Figtree,sans-serif;padding:6px 10px;border-radius:999px;margin-top:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-size:24px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;font:700 16px/1.1 Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:var(--waH)}
+.wa svg{width:20px;height:20px;flex:none}
+.top .wa{background:#fff;color:var(--teal)}
+.top .wa:hover{background:var(--soft)}
+
+/* toldo */
+.awn{display:block;width:100%;height:58px;color:var(--teal)}
+.hero{background:var(--soft);padding:8px 0 clamp(32px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:.98;margin:12px 0 14px;color:var(--teal2)}
+.hero p{font-size:18px;max-width:34ch;margin:0 0 20px}
+.facts{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;align-items:center;font-weight:700}
+.facts svg{width:26px;height:26px;flex:none;color:var(--teal2)}
+.window{background:var(--teal);border-radius:18px 18px 8px 8px;padding:14px;box-shadow:0 18px 40px -22px color-mix(in srgb,var(--teal) 70%,transparent)}
+.glass{background:linear-gradient(160deg,#ffffff 0%,#ffffff 55%,var(--soft) 100%);border-radius:10px;padding:14px 14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;position:relative;overflow:hidden}
+.glass::after{content:"";position:absolute;inset:-40% auto auto -20%;width:60%;height:180%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(18deg);pointer-events:none}
+.glass button{all:unset;cursor:pointer;display:block;position:relative;border-bottom:10px solid var(--shelf);padding-bottom:6px}
+.glass button:focus-visible{outline:3px solid var(--tag)}
+.glass img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
+.glass .mini{position:absolute;right:4px;top:4px;background:var(--tag);color:var(--tagInk);font:800 13px/1 Figtree,sans-serif;padding:5px 7px;border-radius:4px}
+
+/* catálogo */
+.cat{padding:clamp(32px,5vw,64px) 0}
+.cat-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.cat-head p{margin:0;color:var(--mute)}
+.search{position:relative;width:min(100%,320px)}
+.search input{width:100%;min-height:46px;border:2px solid var(--line);border-radius:999px;padding:10px 16px 10px 42px;font:16px Figtree,sans-serif;background:var(--card);color:var(--ink)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px;scrollbar-width:thin}
+.chip{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.ph{all:unset;cursor:pointer;display:block;position:relative;background:#fff}
+.ph img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.ph .n{position:absolute;left:10px;bottom:10px;background:rgba(21,32,31,.78);color:#fff;font:600 13px Figtree,sans-serif;padding:4px 9px;border-radius:999px}
+.tag{position:absolute;top:12px;right:-2px;background:var(--tag);color:var(--tagInk);font:800 18px/1 Figtree,sans-serif;padding:9px 14px 9px 22px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);white-space:nowrap}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff}
+.tag small{font-size:13px;font-weight:700}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:18px;line-height:1.25}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.acts{margin-top:auto;padding-top:10px;display:grid;gap:8px}
+.more{all:unset;cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--teal2);border-radius:999px;border:2px solid var(--line)}
+.more:hover{border-color:var(--teal2)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.empty button{margin-top:10px}
+
+/* cómo comprar */
+.how{background:var(--teal);color:#fff;padding:clamp(36px,5vw,64px) 0}
+.how h2{color:#fff}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px 18px 20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tag);color:var(--tagInk);font:400 22px "Lilita One",sans-serif;margin-bottom:10px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.faq{padding:clamp(36px,5vw,64px) 0}
+.faq .wrap{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:17px}
+details p{margin:0 0 14px;color:var(--mute)}
+footer{background:var(--soft);padding:28px 0;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--teal2);font-size:22px}
+
+/* ventana de detalle */
+dialog{border:0;padding:0;border-radius:16px;width:min(980px,94vw);max-height:92vh;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(8,20,19,.65)}
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.gal{background:#fff;position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(21,32,31,.75);color:#fff;font-size:22px;cursor:pointer}
+.nav.p{left:8px}.nav.n2{right:8px}
+.count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(21,32,31,.78);color:#fff;font:600 13px Figtree,sans-serif;padding:4px 10px;border-radius:999px}
+.info{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.info h3{margin:0;font-size:24px;line-height:1.2;padding-right:40px}
+.price{font:800 30px/1 Figtree,sans-serif}
+.price small{font-size:15px;font-weight:600;color:var(--mute)}
+.price s{font-size:16px;color:var(--mute);font-weight:600;margin-left:8px}
+.info ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:24px;cursor:pointer;z-index:2}
+.small{font-size:14px;color:var(--mute);margin:0}
+
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero p{max-width:none}.steps{grid-template-columns:1fr}.dl{grid-template-columns:1fr}}
+@media(max-width:600px){.dk{display:none}.more{font-size:15px}.awn{height:40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:10px 10px 12px}.body h3{font-size:15px}.body p{display:none}.tag{font-size:15px;padding:7px 10px 7px 18px}.btn{font-size:15px;padding:10px 12px}.top .wa span{display:none}.top .wa{padding:10px 14px}.info{padding:18px}}
+@media(prefers-reduced-motion:no-preference){.glass button img{transition:transform .25s}.glass button:hover img{transform:translateY(-4px)}.track{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+</svg>
+
+<div class="bar">Solo ventas online. Pago contraentrega y envío gratis a toda Colombia</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">La Vitrina de Eli</a>
+    <a class="btn wa" id="waTop" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Escríbeme</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <svg class="awn" viewBox="0 0 1200 58" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="st" width="80" height="58" patternUnits="userSpaceOnUse"><rect width="40" height="58" fill="currentColor"/><rect x="40" width="40" height="58" style="fill:var(--stripe)"/></pattern>
+    <mask id="sc"><rect width="1200" height="36" fill="#fff"/><g fill="#fff" id="sc1"></g></mask></defs>
+    <rect width="1200" height="58" fill="url(#st)" mask="url(#sc)"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>La Vitrina de Eli</h1>
+      <p>Cosas útiles para tu casa, tu cocina y tus mascotas, y regalos que sí se usan. Pides por WhatsApp y pagas contraentrega.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg>Pago contraentrega: pagas cuando lo recibes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>Envío gratis a toda Colombia</li>
+        <li><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Te atiendo por WhatsApp: 302 841 3519</li>
+      </ul>
+      <a class="btn wa" href="#catalogo" style="background:var(--teal)">Ver los productos</a>
+    </div>
+    <div class="window" aria-label="Algunos productos de la vitrina"><div class="glass" id="vitrina"></div></div>
+  </div>
+</section>
+
+<section class="cat" id="catalogo">
+  <div class="wrap">
+    <div class="cat-head">
+      <div><h2>Lo que hay en la vitrina</h2><p id="cuantos"></p></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: trapero, capibara…" aria-label="Buscar producto"></label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No encontré productos con esa palabra.<br><button class="btn wa" id="limpiar" style="background:var(--teal)">Ver todos los productos</button></div>
+  </div>
+</section>
+
+<section class="how" id="como-comprar">
+  <div class="wrap">
+    <h2>Así compras</h2>
+    <ol class="steps">
+      <li><b>Escoges y me escribes</b>Toca "Pedir por WhatsApp" en el producto que te gusta. El mensaje ya va listo.</li>
+      <li><b>Me das tus datos</b>Nombre, cédula, ciudad, dirección y teléfono. Te confirmo el pedido antes de enviarlo.</li>
+      <li><b>Lo recibes y pagas</b>La transportadora te lo lleva a la casa. Pago contraentrega: pagas en efectivo al recibirlo.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <details open><summary>¿Cómo es el pago contraentrega?</summary><p>No pagas nada antes. Pagas en efectivo cuando el paquete llega a tu casa.</p></details>
+    <details><summary>¿Cuánto cuesta el envío?</summary><p>Nada: el envío es gratis a toda Colombia. El precio que ves es el precio final.</p></details>
+    <details><summary>¿Cuánto se demora en llegar?</summary><p>Casi todos los productos salen de Bogotá. En Bogotá suele llegar en 1 a 3 días hábiles, en las ciudades principales en 2 a 5 días hábiles, y en municipios más lejanos puede tardar algunos días más. Al confirmar tu pedido te paso el número de guía para que lo sigas.</p></details>
+    <details><summary>¿Los combos llegan juntos?</summary><p>El combo de mascotas y el combo capibara llegan en un solo paquete. El combo trapero + cepillo llega en 2 paquetes, y cada uno se paga al recibirlo.</p></details>
+    <details><summary>¿Y si tengo un problema con mi pedido?</summary><p>Escríbeme por WhatsApp al 302 841 3519 y lo revisamos juntos.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">La Vitrina de Eli</span>
+    <span>Solo ventas online, con envío a toda Colombia y pago contraentrega. WhatsApp 302 841 3519</span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dT">
+  <button class="close" id="cerrar" aria-label="Cerrar">×</button>
+  <div class="dl">
+    <div class="gal">
+      <div class="track" id="track" tabindex="0" aria-label="Fotos del producto"></div>
+      <button class="nav p" id="prev" aria-label="Foto anterior">‹</button>
+      <button class="nav n2" id="next" aria-label="Foto siguiente">›</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="info">
+      <h3 id="dT"></h3>
+      <div class="price" id="dP"></div>
+      <p id="dF" style="margin:0"></p>
+      <ul id="dL"></ul>
+      <div class="note" id="dN" hidden></div>
+      <a class="btn wa" id="dW" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+      <p class="small"><b>Pago contraentrega:</b> pagas en efectivo cuando lo recibes. Envío gratis.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const P = [{"id": "trapero", "cat": "casa", "nombre": "Trapero 360 con balde", "precio": 79900, "frase": "Trapea sin agacharte y sin mojarte las manos.", "puntos": ["Balde que escurre solo: empujas el palo y listo", "Cabeza que gira 360° y entra debajo de los muebles", "Microfibra que atrapa polvo y pelos", "Sirve en baldosa, madera y porcelanato"], "fotos": ["trapero-0.jpg", "trapero-1.jpg", "trapero-2.jpg"]}, {"id": "cepillo", "cat": "casa", "nombre": "Cepillo eléctrico de limpieza 12 en 1", "precio": 89900, "frase": "Baño, cocina y pisos sin restregar.", "puntos": ["Gira solo, tú no haces fuerza", "Mango largo: no te agachas", "Trae varias cabezas para cada tipo de mugre", "Recargable, sin cables"], "fotos": ["cepillo-0.jpg", "cepillo-1.jpg", "cepillo-2.jpg"]}, {"id": "luces", "cat": "casa", "nombre": "Luces con sensor de movimiento (3 unidades)", "precio": 79900, "nota": "los 3", "frase": "Se prenden solas cuando pasas de noche.", "puntos": ["Pack de 3: pasillo, cuarto y escalera", "Solo se activan cuando está oscuro", "Detectan movimiento hasta 4 metros", "Luz cálida que no encandila"], "fotos": ["luces-0.jpg", "luces-1.jpg", "luces-2.jpg", "luces-3.jpg"]}, {"id": "aspiradora", "cat": "carro", "nombre": "Mini aspiradora portátil", "precio": 52900, "frase": "Para el carro y la casa, cabe en la guantera.", "puntos": ["Recargable por USB, sin cables al usarla", "Dura de 20 a 30 minutos por carga", "Trae 4 boquillas para cada rincón", "Filtro lavable, se vacía fácil"], "nota_extra": "Puede llegar en gris o en verde.", "fotos": ["aspiradora-0.jpg", "aspiradora-1.jpg", "aspiradora-2.jpg", "aspiradora-3.jpg", "aspiradora-4.jpg", "aspiradora-5.jpg", "aspiradora-6.jpg"]}, {"id": "difusor", "cat": "casa", "nombre": "Humidificador difusor de aromas", "precio": 50000, "frase": "Aroma rico y aire húmedo en tu cuarto.", "puntos": ["Tanque de 200 ml, niebla fría", "Luz LED de colores", "Súper silencioso, ideal para dormir", "Diseño tipo jarra en madera"], "fotos": ["difusor-0.jpg", "difusor-1.jpg"]}, {"id": "maquina", "cat": "casa", "nombre": "Mini máquina de coser portátil con pedal", "precio": 64900, "frase": "Arregla ruedos, botones y descosidos en casa.", "puntos": ["2 velocidades: lenta y rápida", "Pedal para coser con las manos libres", "Funciona con corriente (transformador incluido) o 4 pilas AA", "Mide 19,5 × 19 cm, fácil de guardar"], "nota_extra": "Trae pedal, transformador, bobinas, aguja, enhebrador y manual. Pilas AA no incluidas. Garantía de 8 días por defectos de fábrica.", "fotos": ["maquina-0.jpg", "maquina-1.jpg", "maquina-2.jpg", "maquina-3.jpg", "maquina-4.jpg", "maquina-5.jpg", "maquina-6.jpg", "maquina-7.jpg", "maquina-8.jpg", "maquina-9.jpg", "maquina-10.jpg"]}, {"id": "picador", "cat": "cocina", "nombre": "Picador eléctrico portátil", "precio": 62900, "frase": "Ajo, cebolla y ají picados en segundos.", "puntos": ["Recargable por USB, sin cables", "Trae varios accesorios", "Fácil de lavar", "Pequeño, cabe en cualquier cajón"], "fotos": ["picador-0.jpg", "picador-1.jpg"]}, {"id": "sushi", "cat": "cocina", "nombre": "Máquina para hacer sushi", "precio": 54900, "frase": "Rollos parejos en minutos, sin experiencia.", "puntos": ["Rellenas, cierras y empujas: así de fácil", "Se desarma y se lava fácil", "Mide 29 cm", "Plan perfecto para hacer en familia"], "fotos": ["sushi-0.jpg", "sushi-1.jpg", "sushi-2.jpg", "sushi-3.jpg", "sushi-4.jpg", "sushi-5.jpg", "sushi-6.jpg", "sushi-7.jpg", "sushi-8.jpg", "sushi-9.jpg"]}, {"id": "fuente", "cat": "mascotas", "nombre": "Fuente de agua para mascotas", "precio": 69900, "frase": "Agua en movimiento y con filtro: tu peludo toma más agua.", "puntos": ["El agua circula y no se estanca", "Para gatos y perros", "Silenciosa", "Fácil de lavar"], "fotos": ["fuente-0.jpg", "fuente-1.jpg"]}, {"id": "vapor", "cat": "mascotas", "nombre": "Cepillo de vapor para mascotas", "precio": 49900, "frase": "Suelta el pelo muerto con un vapor suave.", "puntos": ["Menos pelos en el sofá y la ropa", "Desenreda y masajea", "Para perros y gatos", "Fácil de limpiar"], "fotos": ["vapor-0.jpg", "vapor-1.jpg", "vapor-2.jpg"]}, {"id": "secador", "cat": "belleza", "nombre": "Cepillo secador y alisador", "precio": 64900, "frase": "Seca y peina al mismo tiempo.", "puntos": ["Aire potente, secado rápido", "Liviano y fácil de usar", "Da volumen y alisa", "Un regalo que siempre gusta"], "nota_extra": "Puede llegar en color verde.", "fotos": ["secador-0.jpg", "secador-1.jpg"]}, {"id": "organizador", "cat": "belleza", "nombre": "Organizador de maquillaje giratorio", "precio": 69900, "frase": "Todo tu maquillaje a la vista y en orden.", "puntos": ["Gira 360°, todo a la mano", "4 bandejas que se ajustan", "Acrílico transparente, fácil de lavar", "Mide 28 cm de alto y 22 cm de ancho"], "fotos": ["organizador-0.jpg", "organizador-1.jpg"]}, {"id": "espejo", "cat": "belleza", "nombre": "Espejo de maquillaje con luz LED", "precio": 59900, "frase": "Plegable, con aumento y base para tus cositas.", "puntos": ["Dos caras: normal y aumento 10x", "Luz LED alrededor del espejo", "Se dobla y queda pequeño", "Funciona con USB o 4 pilas AA"], "fotos": ["espejo-0.jpg", "espejo-1.jpg", "espejo-2.jpg", "espejo-3.jpg", "espejo-4.jpg", "espejo-5.jpg", "espejo-6.jpg", "espejo-7.jpg"]}, {"id": "masajeador-ojos", "cat": "belleza", "nombre": "Masajeador de ojos con calor", "precio": 62900, "frase": "Descansa la vista con calor suave y masaje.", "puntos": ["Calor suave y masaje con presión de aire", "Varios modos", "Espuma suave por dentro y banda ajustable", "Recargable por USB y plegable"], "nota_extra": "Trae el masajeador y el cable USB. El diseño puede variar un poco (blanco con gris).", "fotos": ["masajeador-ojos-0.jpg", "masajeador-ojos-1.jpg", "masajeador-ojos-2.jpg", "masajeador-ojos-3.jpg", "masajeador-ojos-4.jpg", "masajeador-ojos-5.jpg", "masajeador-ojos-6.jpg", "masajeador-ojos-7.jpg"]}, {"id": "proyector", "cat": "ninos", "nombre": "Proyector astronauta galaxia", "precio": 49900, "frase": "Estrellas y nebulosas en el techo del cuarto.", "puntos": ["Varios colores para escoger", "Control remoto incluido", "Ideal para dormir o decorar", "Se conecta por cable USB"], "fotos": ["proyector-0.jpg", "proyector-1.jpg", "proyector-2.jpg", "proyector-3.jpg", "proyector-4.jpg", "proyector-5.jpg"]}, {"id": "lonchera", "cat": "ninos", "nombre": "Lonchera capibara de peluche", "precio": 55900, "frase": "Suavecita, con cara de capibara en 3D.", "puntos": ["De felpa forrada", "Ventana transparente al frente", "Correa larga para colgar", "Mide 23 × 20 × 5 cm"], "fotos": ["lonchera-0.jpg", "lonchera-1.jpg", "lonchera-2.jpg", "lonchera-3.jpg", "lonchera-4.jpg", "lonchera-5.jpg", "lonchera-6.jpg", "lonchera-7.jpg"]}, {"id": "cargador", "cat": "carro", "nombre": "Cargador inteligente de batería 12V", "precio": 62900, "frase": "Para carro y moto: carga baterías bajitas o paradas.", "puntos": ["Pantalla digital: ves cómo va la carga", "Protección si conectas al revés", "Trae cables con pinzas", "Ojo: es cargador, no arrancador"], "fotos": ["cargador-0.jpg", "cargador-1.jpg", "cargador-2.jpg", "cargador-3.jpg", "cargador-4.jpg", "cargador-5.jpg", "cargador-6.jpg", "cargador-7.jpg", "cargador-8.jpg"]}, {"id": "combo-limpieza", "cat": "combos", "nombre": "Combo trapero 360 + cepillo eléctrico", "precio": 159900, "nota": "los 2", "antes": 169800, "frase": "Pisos, baño y cocina sin agacharte.", "puntos": ["Trapero 360 con balde que escurre solo", "Cepillo eléctrico con varias cabezas", "Ahorras $9.900", "Llegan en 2 paquetes"], "fotos": ["combo-limpieza-0.jpg", "combo-limpieza-1.jpg", "combo-limpieza-2.jpg", "combo-limpieza-3.jpg"]}, {"id": "combo-mascotas", "cat": "combos", "nombre": "Combo mascotas: fuente + cepillo de vapor", "precio": 89900, "nota": "los 2", "frase": "Agua fresca y menos pelos en la casa.", "puntos": ["Agua fresca y en movimiento todo el día", "Bomba silenciosa, para perros y gatos", "Cepillo que suelta el pelo con vapor", "Llega todo en un solo paquete"], "fotos": ["combo-mascotas-0.jpg", "combo-mascotas-1.jpg", "combo-mascotas-2.jpg"]}, {"id": "combo-capibara", "cat": "combos", "nombre": "Combo capibara: morral + lonchera", "precio": 84900, "nota": "los 2", "frase": "El regalo que los niños van a querer llevar a todas partes.", "puntos": ["Morral de felpa con bolsillo de estrella", "Lonchera con ventana transparente", "Los dos con cara de capibara", "Morral 30 × 22 × 12 cm · Lonchera 23 × 20 × 5 cm"], "fotos": ["combo-capibara-0.jpg", "combo-capibara-1.jpg", "combo-capibara-2.jpg", "combo-capibara-3.jpg", "combo-capibara-4.jpg", "combo-capibara-5.jpg", "combo-capibara-6.jpg", "combo-capibara-7.jpg", "combo-capibara-8.jpg", "combo-capibara-9.jpg", "combo-capibara-10.jpg"]}];
+const CATS = [["todo", "Todo"], ["combos", "Combos"], ["casa", "Casa y limpieza"], ["cocina", "Cocina"], ["mascotas", "Mascotas"], ["belleza", "Belleza"], ["ninos", "Niños"], ["carro", "Carro"]];
+const TEL = "573028413519";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cop = n => "$" + n.toLocaleString("es-CO").replace(/,/g, ".");
+const wa = p => "https://wa.me/" + TEL + "?text=" + encodeURIComponent(p ? `Hola Eli, vi en La Vitrina de Eli: ${p.nombre} (${cop(p.precio)}). Lo quiero pedir.` : "Hola Eli, vi La Vitrina de Eli y tengo una pregunta.");
+$("#waTop").href = wa();
+
+// festón del toldo
+let sc = ""; for (let x = 0; x <= 1200; x += 40) sc += `<circle cx="${x+20}" cy="36" r="20"/>`;
+$("#sc1").innerHTML = sc;
+
+// vitrina
+const vit = ["trapero","combo-capibara","proyector","fuente","espejo","sushi"];
+$("#vitrina").innerHTML = vit.map(id => { const p = P.find(x => x.id === id);
+  return `<button data-id="${p.id}" aria-label="${esc(p.nombre)}, ${cop(p.precio)}"><img src="img/${p.fotos[0]}" alt="" loading="eager"><span class="mini">${cop(p.precio)}</span></button>`; }).join("");
+
+let cat = "todo";
+try { cat = localStorage.getItem("vitrina-cat") || "todo"; } catch (e) {}
+if (!CATS.some(c => c[0] === cat)) cat = "todo";
+
+const chips = () => { $("#chips").innerHTML = CATS.map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${k === cat}">${t}</button>`).join(""); };
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+const render = () => {
+  const q = norm($("#q").value.trim());
+  const list = P.filter(p => (cat === "todo" || p.cat === cat) && (!q || norm(p.nombre + " " + p.frase + " " + p.puntos.join(" ")).includes(q)));
+  $("#grid").innerHTML = list.map(p => `
+  <article class="card">
+    <button class="ph" data-id="${p.id}" aria-label="Ver fotos de ${esc(p.nombre)}">
+      <img src="img/${p.fotos[0]}" alt="${esc(p.nombre)}" loading="lazy" width="640" height="640">
+      <span class="tag">${cop(p.precio)}${p.nota ? ` <small>${p.nota}</small>` : ""}</span>
+      <span class="n">${p.fotos.length} fotos</span>
+    </button>
+    <div class="body">
+      <h3>${esc(p.nombre)}</h3>
+      <p>${esc(p.frase)}</p>
+      <span class="ce">Pago contraentrega</span>
+      <div class="acts">
+        <button class="more" data-id="${p.id}">Ver fotos<span class="dk">&nbsp;y detalles</span></button>
+        <a class="btn wa" href="${wa(p)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </article>`).join("");
+  $("#empty").hidden = list.length > 0;
+  $("#cuantos").textContent = list.length === P.length ? `${P.length} productos, todos con envío gratis.` : `${list.length} de ${P.length} productos`;
+};
+
+const dlg = $("#dlg"), track = $("#track");
+let cur = null;
+const pos = () => { const i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); $("#count").textContent = `${i + 1} de ${cur.fotos.length}`; return i; };
+const go = d => { const i = Math.min(Math.max(pos() + d, 0), cur.fotos.length - 1); track.children[i].scrollIntoView({block: "nearest", inline: "center"}); };
+const open = id => {
+  cur = P.find(p => p.id === id); if (!cur) return;
+  track.innerHTML = cur.fotos.map((f, i) => `<img src="img/${f}" alt="${esc(cur.nombre)}, foto ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}">`).join("");
+  $("#dT").textContent = cur.nombre;
+  $("#dP").innerHTML = cop(cur.precio) + (cur.nota ? ` <small>${cur.nota}</small>` : "") + (cur.antes ? `<s>${cop(cur.antes)}</s>` : "");
+  $("#dF").textContent = cur.frase;
+  $("#dL").innerHTML = cur.puntos.map(t => `<li>${esc(t)}</li>`).join("");
+  $("#dN").hidden = !cur.nota_extra; $("#dN").textContent = cur.nota_extra || "";
+  $("#dW").href = wa(cur);
+  if (!dlg.open) dlg.showModal();
+  track.scrollLeft = 0; pos();
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+};
+const shut = () => { dlg.close(); };
+dlg.addEventListener("close", () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-id]"); if (b) { open(b.dataset.id); return; }
+  const c = e.target.closest(".chip");
+  if (c) { cat = c.dataset.k; try { localStorage.setItem("vitrina-cat", cat); } catch (er) {} chips(); render(); }
+});
+dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
+$("#cerrar").addEventListener("click", shut);
+$("#prev").addEventListener("click", () => go(-1));
+$("#next").addEventListener("click", () => go(1));
+track.addEventListener("scroll", () => pos(), {passive: true});
+dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+$("#q").addEventListener("input", render);
+$("#limpiar").addEventListener("click", () => { $("#q").value = ""; cat = "todo"; chips(); render(); });
+
+chips(); render();
+const h = location.hash.slice(1); if (P.some(p => p.id === h)) open(h);
+}
+</script>
+</body>
+</html>
